@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+/plan/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+.mail-outbox/
+
+# Personal Claude Code overrides
+CLAUDE.local.md
+.claude/settings.local.json

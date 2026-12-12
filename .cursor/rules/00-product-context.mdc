@@ -1,0 +1,12 @@
+---
+description: Current starter purpose, source map, and project memory
+alwaysApply: true
+---
+
+# Product context
+
+Follow root `AGENTS.md`, `rules.md`, and `.codex/README.md`. Read `docs/REPO_MEMORY.md` and required activity logs before edits; consult `.cursor/PRODUCT_SYSTEM_SCAN.md` before major features.
+
+The web workspace in `apps/frontend` uses React, Vite, and strict TypeScript with React Router `BrowserRouter`, Tailwind/shadcn/Radix, Recharts, twelve themes, and local dummy fixtures. The NestJS workspace in `apps/backend` exposes GraphQL for workspaces and uses Better Auth and PostgreSQL for accounts, sessions, workspace membership, invitations, and tenant-scoped permissions. The dashboard still uses fictional fixtures.
+
+Keep the next project's actual purpose, architecture, data ownership, and workflows in memory/the scan as decisions are confirmed. Treat current source and configuration as authoritative over old notes.

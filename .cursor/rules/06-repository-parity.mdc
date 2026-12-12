@@ -1,0 +1,14 @@
+---
+description: Keeps Cursor, Codex, and Claude Code aligned with shared instructions
+alwaysApply: true
+---
+
+# Shared repository parity
+
+- `CLAUDE.md` imports `AGENTS.md`. Keep workspace-specific `.claude/rules/` aligned with the same shared guidance.
+- Root `AGENTS.md` is the canonical instruction entry point for every assistant.
+- `.codex/README.md` and `.cursor/rules/*.mdc` must agree with `AGENTS.md`, `rules.md`, and the actual stack in `docs/REPO_MEMORY.md`.
+- Apply the same strict typing, reuse, shared UI ownership, semantic styling, query-performance, planning, logging, and verification standards across assistants.
+- When a shared rule changes, update affected entry points together and log it in `rules.md` plus `ACTIVITY.md`.
+- Keep paths aligned with this `apps/frontend`, `apps/backend`, and `packages` workspace layout and keep product assumptions grounded in the current source.
+- Repository guidance does not transfer runtime tools, accounts, credentials, or prior-session permissions.

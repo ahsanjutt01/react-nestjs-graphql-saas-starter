@@ -1,0 +1,15 @@
+---
+description: Boundary validation, credentials, and future identity decisions
+globs: ["apps/frontend/src/**/*", "apps/backend/src/**/*"]
+alwaysApply: false
+---
+
+# Security boundaries
+
+Follow root `AGENTS.md`, `rules.md`, and `.codex/README.md`. Read `.cursor/activities/authactivity.md` before identity, permission, session, or security changes.
+
+- The dashboard and shell profile are demonstrations. Real account and team flows are under Workspaces. Every tenant operation must verify the current membership and capability on the server, use transaction-local workspace scope, and run under the restricted database login.
+- Keep credentials, private data, and personal tool settings out of the repo, client bundle, logs, and fixtures.
+- Validate untrusted input at boundaries. UI hiding is not server-side authorization.
+- Do not infer a credential/token-storage policy from local theme and sidebar preferences. Document the next project's actual identity and access design before implementing it.
+- Preserve user changes and request-required permissions; project guidance does not grant new tool, computer, external-service, or financial authority.

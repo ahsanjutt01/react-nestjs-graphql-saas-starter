@@ -1,0 +1,21 @@
+---
+description: Shared UI, themes, routing, and frontend verification
+globs: apps/frontend/**/*
+alwaysApply: false
+---
+
+# Frontend standards
+
+Web source paths below are relative to `apps/frontend`.
+
+Follow `AGENTS.md`, `.codex/README.md`, and `rules.md`.
+
+- Stack: React + Vite + strict TypeScript, React Router, Tailwind/shadcn/Radix. Do not apply Next.js conventions or assume an API client exists.
+- Reuse existing primitives from `src/components/ui` and composed widgets from `src/components/shared`; keep feature-specific UI with its owner.
+- Search existing components, hooks, utilities, and types before adding new ones. Avoid duplicate implementations and premature abstractions.
+- Use semantic theme tokens and shared components. Extend centrally owned styles only when current tokens/components cannot express the requirement.
+- Branding: `src/config/app.ts`; navigation: `src/components/sidebar/sidebar-items.ts`; routes: `src/App.tsx`.
+- Keep `src/index.css`, `src/hooks/use-theme-accent.ts`, and the pre-paint initialization in `index.html` aligned when changing themes. Check mobile and affected light/dark presets.
+- Preserve labels, keyboard focus, responsive behavior, and loading/error/empty states. Keep demo data visibly separate from actual service state.
+- For future remote queries, return only necessary data, bound lists, debounce frequent searches, avoid duplicate requests, and preserve access scopes.
+- Use the shared build/Playwright/manual-browser verification process. Respect current session permissions; report unavailable manual inspection honestly.

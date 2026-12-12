@@ -1,0 +1,19 @@
+---
+description: Shared code ownership and frontend architecture
+globs: apps/frontend/**/*
+alwaysApply: false
+---
+
+# Architectural boundaries
+
+Web source paths below are relative to `apps/frontend`.
+
+Follow `AGENTS.md` and `.codex/README.md`. Use the current React/Vite structure:
+
+- `src/pages` owns route-level screens; `src/App.tsx` owns route registration.
+- `src/components/ui` owns reusable primitives; `src/components/shared` owns composed shared widgets.
+- Feature-specific UI stays in its owning feature/component directory. Do not introduce a new architecture solely to relocate working code.
+- Shared hooks/utilities live in `src/hooks` and `src/lib`; fictional fixtures live in `src/data`.
+- Search for existing behavior and types before adding code; reuse/extend them. Extract focused abstractions only for genuinely shared behavior.
+- Keep the starter independent of other local repos. Add API/backend/persistence boundaries only when the next project's requirements establish them.
+- For future data queries, request only required data, bound large lists, preserve access scopes, avoid N+1/duplicate requests, and measure demonstrated slow paths.

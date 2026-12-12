@@ -1,0 +1,15 @@
+---
+description: Canonical activity logging and focused decision history
+alwaysApply: true
+---
+
+# Activity logging
+
+Follow the log-routing and entry format in root `rules.md`.
+
+- Read `AGENTS.md`, `.codex/README.md`, `rules.md`, `docs/REPO_MEMORY.md`, `ACTIVITY.md`, and every Markdown file in `.cursor/activities/` before edits.
+- Log frontend and other project changes in `ACTIVITY.md`, with date, summary, exact files, verification/limitations, and next step.
+- Also log shared instruction, infrastructure, and configuration changes in `rules.md`.
+- Use `.cursor/activities/` for focused decision history. Update `authactivity.md` when identity/security decisions change.
+- If an established future feature has a `module-log.md`, maintain it with a concise summary in `ACTIVITY.md`.
+- Preserve previous entries. Keep reusable policy separate from another product's historical changes.

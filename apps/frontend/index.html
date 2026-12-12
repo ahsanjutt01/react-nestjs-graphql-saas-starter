@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1018" />
+    <title>Project Starter</title>
+    <script>
+      // Apply validated preferences before first paint, including Pure Monochrome.
+      try {
+        var config = JSON.parse(localStorage.getItem('project_starter_theme_config') || 'null');
+        var dark = ['cyan', 'emerald', 'violet', 'amber', 'indigo', 'oled-black'];
+        var light = ['light-cyan', 'light-emerald', 'light-violet', 'light-amber', 'light-indigo', 'pure-monochrome'];
+        if (config && (config.mode === 'dark' ? dark : config.mode === 'light' ? light : []).includes(config.preset)) {
+          document.documentElement.classList.toggle('dark', config.mode === 'dark');
+          if (config.preset !== 'cyan') document.documentElement.setAttribute('data-theme', config.preset);
+        }
+      } catch (error) { /* Use default dark cyan when storage is unavailable. */ }
+    </script>
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

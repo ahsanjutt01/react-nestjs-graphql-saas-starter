@@ -1,0 +1,16 @@
+---
+description: Planning, autonomous completion, and verification
+alwaysApply: true
+---
+
+# Execution protocol
+
+Follow root `AGENTS.md` and `rules.md`.
+
+- Use the dated plan protocol for large, cross-feature, security-sensitive, or significant data-boundary changes. Prepare/update plans in Plan mode when available before coding; follow the documented fallback in `rules.md` if unavailable.
+- Use `plan/templates/` and a task-specific dated directory. Track objectives, phases, risks, verification gates, and completion evidence.
+- Complete authorized work through its phases without adding a review gate after planning. Pause only when requested, for a real unresolved dependency, or for an action requiring permission.
+- Run the production build and relevant checks for code changes. Verify changed frontend flows with Playwright and an interactive browser when feasible, reporting each separately.
+- For documentation-only work, validate paths/references and instruction consistency; avoid unnecessary server starts. Stop verification servers when finished, and respect requests to keep ports closed.
+- Update `ACTIVITY.md` and applicable plan/decision logs as work is verified.
+- Report actual outcomes and limitations; do not claim a check that did not run.
